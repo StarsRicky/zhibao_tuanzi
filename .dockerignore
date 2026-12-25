@@ -1,0 +1,14 @@
+*
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
+!frontend/*.json
+!frontend/*.ts
+!frontend/*.js
+!frontend/index.html
+!deploy/
+!deploy/Caddyfile
+frontend/node_modules/
+frontend/dist/

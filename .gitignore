@@ -1,0 +1,42 @@
+# Python 虚拟环境
+.venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# 环境变量（绝不上传）
+.env
+.env.*
+!.env.example
+# 本地数据（数据库、FAISS 索引、上传文件）
+backend/data/
+
+# 缓存目录（含 npm 日志）
+.cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# 日志
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本地文档
+docs/

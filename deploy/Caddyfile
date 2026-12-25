@@ -1,0 +1,27 @@
+{$RAG_DOMAIN:rag.example.com} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+	}
+
+	route {
+		@private path /api/retrieval* /docs* /redoc* /openapi.json
+		respond @private 404
+		basic_auth {
+			dango {$SITE_PASSWORD_HASH}
+		}
+		request_body {
+			max_size 52MB
+		}
+		handle /api/* {
+			reverse_proxy backend:{$APP_PORT:8000}
+		}
+		handle {
+			root * /srv/dango
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}
